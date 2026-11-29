@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page Turner | Online Bookstore</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Page Turner</h1>
+    <button type="button" id="cart-toggle" aria-expanded="false" aria-controls="cart">Cart <span id="cart-count">0</span></button>
+  </header>
+
+  <main>
+    <section class="controls" aria-label="Find books">
+      <div class="field grow">
+        <label for="search">Search by title or author</label>
+        <input id="search" type="search" placeholder="For example: Orwell" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="category">Category</label>
+        <select id="category"></select>
+      </div>
+      <div class="field">
+        <label for="sort">Sort by</label>
+        <select id="sort">
+          <option value="title">Title (A to Z)</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+        </select>
+      </div>
+    </section>
+
+    <p id="result-count" class="muted" role="status" aria-live="polite"></p>
+    <ul id="books" class="books"></ul>
+    <div id="no-results" class="no-results" hidden>
+      <p>No books match your search.</p>
+      <button type="button" id="reset-btn">Clear search and filters</button>
+    </div>
+  </main>
+
+  <aside id="cart" class="drawer" aria-labelledby="cart-title" hidden>
+    <div class="drawer-head">
+      <h2 id="cart-title">Your cart</h2>
+      <button type="button" id="cart-close" class="plain" aria-label="Close cart">Close</button>
+    </div>
+    <p id="cart-empty" class="muted">Your cart is empty.</p>
+    <ul id="cart-items" class="cart-items"></ul>
+    <div id="cart-footer" hidden>
+      <p class="total"><span>Total</span><strong id="total"></strong></p>
+      <button type="button" id="checkout-btn">Checkout</button>
+      <button type="button" id="clear-btn" class="plain">Empty cart</button>
+    </div>
+    <p id="checkout-msg" class="ok" role="status"></p>
+  </aside>
+  <div id="backdrop" class="backdrop" hidden></div>
+
+  <script src="books.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
